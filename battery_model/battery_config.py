@@ -1,0 +1,4 @@
+battery_capacity=60
+initial_soc=90
+nominal_voltage=400
+temperature=25
