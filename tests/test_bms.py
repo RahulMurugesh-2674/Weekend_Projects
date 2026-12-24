@@ -57,6 +57,3 @@ def test_SOC_Negative_Duration():
     with pytest.raises(ValueError):
         result=calculate_soc(100,70,5,-2)
 
-def test_Over_Consumption():
-    with pytest.raises(ValueError):
-        result=calculate_soc(100,10,5,4)

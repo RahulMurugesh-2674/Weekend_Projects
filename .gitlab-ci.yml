@@ -1,0 +1,17 @@
+stages:
+    - test
+    - report
+
+run_bms_tests: 
+    stage: test
+    image: python:3.13
+    artifacts: 
+        paths:
+           - reports/bms-test-results.xml
+        reports:
+          junit: reports/bms-test-results.xml
+ 
+    script:
+      - mkdir -p reports
+      - pip install -r requirement.txt
+      - pytest --junitxml=reports/bms-test-results.xml
