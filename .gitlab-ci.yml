@@ -1,0 +1,16 @@
+stages:
+    - test
+    - report
+
+run_bms_tests: 
+    stage: test
+    artifacts: 
+        paths:
+           - reports/bms-test-results.xml
+        reports:
+          junit: reports/bms-test-results.xml
+ 
+    script:
+      - New-Item -ItemType Directory -Force -Path reports | Out-Null
+      - python -m pip install -r requirement.txt
+      - python -m pytest --junitxml=reports/bms-test-results.xml
